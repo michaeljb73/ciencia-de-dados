@@ -1,4 +1,6 @@
 # Carregando bibliotecas
+# Comando no console para editar perfil do R Studio:
+# usethis::edit_r_profile()
 # library(tidyverse)
 # library(dplyr)
 # library(scales)
@@ -36,6 +38,7 @@ View(market_data_df)
 # (como um vetor, matriz ou data frame) contém valores
 # ausentes (NA: Not Available)
 valores_indisponiveis <- anyNA(market_data)
+valores_indisponiveis
 
 # No R, a função names() serve para consultar (ver) ou definir (alterar)
 # os nomes dos elementos de um objeto (como vetores, listas e data frames).
@@ -48,6 +51,7 @@ names(market_data_df)
 # identificar ou definir a classe de um objeto, indicando ao R que tipo
 # de estrutura de dados ele é e como as funções e operadores devem manipulá-lo.
 market_data_types_df <- as.data.frame(sapply(market_data_df, class))
+market_data_types_df
 
 ###############################################################################
 
@@ -77,13 +81,35 @@ sprintf("Nos dados apresentados, %.2f%% dos clientes são membros(%.d), enquanto
 
 # Quantos clientes existem por gênero?
 generos <- table(market_data$Gender)
+print(generos)
 
 # Percentuais
 generos_percent <- round(prop.table(generos) * 100, digits = 2)
+print(generos_percent)
 
+# Quantos produtos por tipo(Product.line)?
+resumo_vendas_produto <- market_data |>
+  group_by(Product.line) |>
+  summarise(
+    total_por_produto = n(),           # Total de produtos por tipo
+    total = sum(Sales, na.rm = TRUE),  # Total de vendas por produto
+  )
 
-# Quantos produtos por linha?
+resumo_vendas_produto
+
+# Total de vendas?
+total_vendas = sum(market_data$Sales)
+total_vendas
+
 # Total de vendas por cidade?
+vendas_cidade <- market_data |>
+  group_by(City) |>
+  summarise(
+    qtd_city = length(Sales),
+    vendas_city = sum(Sales, na.rm = TRUE)
+  )
+vendas_cidade
+
 # Qual a cidade que mais vendeu?
 # Qual forma de pagamento foi mais utilizada no total e por mês?
 # Qual a linha de produto mais vendida em quantidade, em valor, geral e mensal?
